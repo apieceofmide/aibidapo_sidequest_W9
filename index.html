@@ -15,6 +15,30 @@
     </style>
   </head>
   <body>
+    <div
+      id="debug-panel"
+      style="
+        display: none;
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        background: rgba(0, 0, 0, 0.75);
+        color: white;
+        font-family: monospace;
+        font-size: 13px;
+        padding: 8px 12px;
+        border: 1px solid #555;
+        border-radius: 4px;
+        z-index: 999;
+        pointer-events: none;
+      "
+    >
+      <div style="color: #ffd1f2"; margin-bottom: 4px">
+        DEBUG PANEL &nbsp;[`] to close
+      </div>
+      <div id="dbg-gravity">[1] Moon Gravity: OFF</div>
+      <div id="dbg-colliders">[2] Colliders: OFF</div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.4/lib/p5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.4/lib/addons/p5.sound.min.js"></script>
     <script src="https://p5play.org/v3/planck.min.js"></script>

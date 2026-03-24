@@ -20,6 +20,10 @@ let playerImg, bgImg;
 let jumpSfx, musicSfx;
 let musicStarted = false;
 
+let debugOpen = false; // whether the debug panel is visible
+let moonGravity = false; // whether moon gravity is active
+let showColliders = false; // whether collision boxes are drawn
+
 let playerAnis = {
   idle: { row: 0, frames: 4, frameDelay: 10 },
   run: { row: 1, frames: 4, frameDelay: 3 },
@@ -154,6 +158,32 @@ function startMusicIfNeeded() {
 
 function keyPressed() {
   startMusicIfNeeded();
+  if (key === "`") {
+    debugOpen = !debugOpen;
+    document.getElementById("debug-panel").style.display = debugOpen
+      ? "block"
+      : "none";
+  }
+
+  if (debugOpen) {
+    if (key === "1") {
+      moonGravity = !moonGravity;
+      world.gravity.y = moonGravity ? 1.6 : 10;
+      document.getElementById("dbg-gravity").textContent =
+        "[1] Moon Gravity: " + (moonGravity ? "ON" : "OFF");
+      document.getElementById("dbg-gravity").style.color = moonGravity
+        ? "#00ff64"
+        : "#ff5050";
+    }
+    if (key === "2") {
+      showColliders = !showColliders;
+      document.getElementById("dbg-colliders").textContent =
+        "[2] Colliders: " + (showColliders ? "ON" : "OFF");
+      document.getElementById("dbg-colliders").style.color = showColliders
+        ? "#00ff64"
+        : "#ff5050";
+    }
+  }
 }
 
 function mousePressed() {
@@ -221,4 +251,31 @@ function draw() {
 
   // --- KEEP IN VIEW ---
   player.pos.x = constrain(player.pos.x, FRAME_W / 2, VIEWW - FRAME_W / 2);
+
+  if (showColliders) {
+    camera.off();
+    noFill();
+
+    // player hitbox — cyan
+    stroke(0, 255, 255);
+    strokeWeight(0.5);
+    rectMode(CENTER);
+    rect(
+      (player.x / VIEWW) * width,
+      (player.y / VIEWH) * height,
+      (player.w / VIEWW) * width,
+      (player.h / VIEWH) * height,
+    );
+
+    // sensor hitbox — yellow
+    stroke(255, 255, 0);
+    rect(
+      (sensor.x / VIEWW) * width,
+      (sensor.y / VIEWH) * height,
+      (sensor.w / VIEWW) * width,
+      (sensor.h / VIEWH) * height,
+    );
+
+    camera.on();
+  }
 }
